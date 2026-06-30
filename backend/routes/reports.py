@@ -9,6 +9,7 @@ import logging
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 
 import services
+import services.store as store
 from models.schemas import ReportAnalysis
 
 logger   = logging.getLogger(__name__)
@@ -18,20 +19,20 @@ MAX_SIZE = 50 * 1024 * 1024   # 50 MB
 
 @router.post("/upload", response_model=ReportAnalysis)
 async def upload_report(
-    file:       UploadFile = File(...),
-    patient_name: str      = Form("Unknown Patient"),
-    patient_age:  int      = Form(0),
-    patient_sex:  str      = Form(""),
+    file:         UploadFile = File(...),
+    patient_name: str        = Form("Unknown Patient"),
+    patient_age:  int        = Form(0),
+    patient_sex:  str        = Form(""),
 ):
     """
     Full pipeline:
-    1. Read uploaded file
-    2. OCR extraction
-    3. Biomarker parsing
-    4. Risk prediction (XGBoost + SHAP)
-    5. Alert generation
-    6. System health scoring
-    7. AI advisory (Gemini or template)
+    1. OCR extraction
+    2. Biomarker parsing
+    3. Risk prediction (XGBoost + SHAP)
+    4. Alert generation
+    5. System health scoring
+    6. AI advisory (Gemini or template)
+    7. Persist to Supabase (non-blocking on failure)
     8. Return ReportAnalysis
     """
     contents = await file.read()
@@ -72,7 +73,7 @@ async def upload_report(
     # ── Step 7: Assemble response ─────────────────────────────────────────────
     critical_flags = sum(1 for a in alerts if a.severity.value == "critical")
 
-    return ReportAnalysis(
+    result = ReportAnalysis(
         patient={"name": patient_name, "age": patient_age, "sex": patient_sex},
         biomarkers=biomarkers,
         abnormal=abnormal,
@@ -81,9 +82,14 @@ async def upload_report(
         system_health=system_health,
         advisory=advisory,
         stats={
-            "total":          len(biomarkers),
-            "abnormal":       len(abnormal),
-            "critical_flags": critical_flags,
+            "total":            len(biomarkers),
+            "abnormal":         len(abnormal),
+            "critical_flags":   critical_flags,
             "systems_reviewed": len(system_health),
         },
     )
+
+    # ── Step 8: Persist (fires and forgets errors — never blocks the response) ─
+    store.save_report(result)
+
+    return result

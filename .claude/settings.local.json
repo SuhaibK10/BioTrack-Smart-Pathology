@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"import\\('jspdf'\\).then\\(m=>console.log\\('ok',Object.keys\\(m\\)\\)\\)\")",
+      "Bash(curl -s http://localhost:5199)",
+      "Bash(npx playwright *)",
+      "Read(//Users/suhaibkhan/.cache/**)",
+      "Read(//Users/suhaibkhan/Library/Caches/ms-playwright/**)",
+      "Bash(PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node -e ' *)",
+      "Bash(npm init *)",
+      "Bash(node --experimental-vm-modules /private/tmp/claude-501/-Users-suhaibkhan-BioTrack-Smart-Pathology/01953a83-20d8-4cba-8ab2-32102163ff04/scratchpad/node_modules/.bin/playwright --version)",
+      "Bash('text=Run Demo')",
+      "Bash('button:has-text\\(\\\\\"Full Report\\\\\"\\)')",
+      "Bash(node -e ' *)",
+      "Bash(pip3 show *)",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(python3.11 --version)",
+      "Bash(python3.12 --version)",
+      "Bash(python3.12 -m venv venv)",
+      "Bash(mv /Users/suhaibkhan/BioTrack-Smart-Pathology/venv /Users/suhaibkhan/BioTrack-Smart-Pathology/backend/venv 2>/dev/null; ls /Users/suhaibkhan/BioTrack-Smart-Pathology/backend/venv/bin/python)",
+      "Read(//opt/homebrew/Cellar/python@3.12/3.12.9/Frameworks/Python.framework/Versions/3.12/bin/**)",
+      "Bash(venv/bin/pip install *)",
+      "Bash(venv/bin/python -c \"import fastapi, pytesseract, pdf2image, cv2, xgboost; print\\('all imports OK'\\)\")",
+      "Bash(venv/bin/uvicorn main:app --port 8000 --reload)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s http://localhost:5173)"
+    ]
+  }
+}

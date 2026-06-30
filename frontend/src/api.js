@@ -25,6 +25,12 @@ export async function analyzeReport({ file, name, age, sex }) {
   return res.json();
 }
 
+export async function getPatientTrends(patientName) {
+  const res = await fetch(`${BASE}/api/patients/${encodeURIComponent(patientName)}/trends`);
+  if (!res.ok) throw new Error(`Trends fetch failed (${res.status})`);
+  return res.json();
+}
+
 export async function getDashboardSummary() {
   const res = await fetch(`${BASE}/api/dashboard/summary`);
   return res.json();
