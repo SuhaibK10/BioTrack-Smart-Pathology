@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { L, C } from '../../lib/tokens.js';
 import { useCount } from '../../hooks/useCount.js';
 import { analyzeReport } from '../../api.js';
@@ -125,9 +126,9 @@ export default function LandingPage({ onResult, onSourceUrl }) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: L.bg, display: 'flex', flexDirection: 'column', fontFamily: "'DM Sans',sans-serif", color: L.t1 }}>
+    <div style={{ minHeight: '100vh', background: `radial-gradient(ellipse 90% 55% at 50% -8%, rgba(45,212,191,0.07) 0%, ${L.bg} 58%)`, display: 'flex', flexDirection: 'column', color: L.t1 }}>
       {/* Nav */}
-      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 48px', height: 60, borderBottom: `1px solid ${L.border}`, position: 'sticky', top: 0, background: 'rgba(11,20,38,0.96)', backdropFilter: 'blur(12px)', zIndex: 100 }}>
+      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 48px', height: 60, borderBottom: `1px solid ${L.border}`, position: 'sticky', top: 0, background: 'rgba(6,12,24,0.92)', backdropFilter: 'blur(16px)', zIndex: 100 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <svg width="28" height="28" viewBox="0 0 26 26" fill="none">
             <rect width="26" height="26" rx="7" fill={L.blue} />
@@ -147,22 +148,40 @@ export default function LandingPage({ onResult, onSourceUrl }) {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', flex: 1, minHeight: 'calc(100vh - 60px)' }}>
 
         {/* Left — upload */}
-        <div style={{ padding: '72px 64px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: `1px solid ${L.border}` }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 6, border: `1px solid ${L.border2}`, fontSize: 11, color: L.t2, letterSpacing: 0.4, marginBottom: 28, width: 'fit-content' }}>
+        <motion.div
+          style={{ padding: '72px 64px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: `1px solid ${L.border}` }}
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
+        >
+          <motion.div
+            variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 6, border: `1px solid ${L.border2}`, fontSize: 11, color: L.t2, letterSpacing: 0.4, marginBottom: 28, width: 'fit-content' }}
+          >
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: L.blue, display: 'inline-block' }} />
             OCR · XGBoost + SHAP · Gemini LLM · FastAPI
-          </div>
+          </motion.div>
 
-          <h1 style={{ fontSize: 44, fontWeight: 900, letterSpacing: -2, lineHeight: 1.1, marginBottom: 20, color: L.t1 }}>
+          <motion.h1
+            variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }}
+            style={{ fontSize: 44, fontWeight: 900, letterSpacing: -2, lineHeight: 1.1, marginBottom: 20, color: L.t1 }}
+          >
             Turn lab reports into<br />
-            <span style={{ color: L.blue }}>clinical intelligence.</span>
-          </h1>
-          <p style={{ fontSize: 15, color: L.t2, lineHeight: 1.8, marginBottom: 44, maxWidth: 460 }}>
-            Upload any Indian pathology report — TATA 1mg, SRL, Metropolis, JNMC. Get structured biomarker extraction, XGBoost risk scores with SHAP explanations, and a Gemini-powered physician advisory.
-          </p>
+            <span style={{ background: 'linear-gradient(120deg, #2DD4BF 0%, #67E8F9 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>clinical intelligence.</span>
+          </motion.h1>
+
+          <motion.p
+            variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } }}
+            style={{ fontSize: 15, color: L.t2, lineHeight: 1.8, marginBottom: 44, maxWidth: 460 }}
+          >
+            Upload any Indian pathology report — TATA 1mg, SRL, Metropolis, JNMC. Get structured biomarker extraction, XGBoost risk scores with SHAP explanations, and a Gemini-powered physician advisory. Upload multiple reports to track biomarker trends over time with longitudinal graphs and trajectory alerts.
+          </motion.p>
 
           {/* Hero stats */}
-          <div style={{ display: 'flex', gap: 32, marginBottom: 32 }}>
+          <motion.div
+            variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
+            style={{ display: 'flex', gap: 32, marginBottom: 32 }}
+          >
             {[
               { val: `${n1}+`, label: 'Biomarkers mapped' },
               { val: n2,       label: 'Organ systems scored' },
@@ -173,10 +192,13 @@ export default function LandingPage({ onResult, onSourceUrl }) {
                 <div style={{ fontSize: 11, color: L.t3, marginTop: 3 }}>{label}</div>
               </div>
             ))}
-          </div>
+          </motion.div>
 
           {/* Upload card */}
-          <div style={{ background: L.card, border: `1px solid ${L.border2}`, borderRadius: 14, padding: 24 }}>
+          <motion.div
+            variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } }}
+            style={{ background: L.card, border: `1px solid ${L.border2}`, borderRadius: 14, padding: 24 }}
+          >
             {/* Patient inputs */}
             <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
               <input placeholder="Patient name" value={patientName} onChange={e => setPatientName(e.target.value)} style={{ ...ipt, flex: 2 }} />
@@ -231,12 +253,20 @@ export default function LandingPage({ onResult, onSourceUrl }) {
                 <div style={{ height: 3, background: L.border, borderRadius: 99, marginBottom: 10 }}>
                   <div style={{ height: '100%', background: L.blue, borderRadius: 99, width: `${status === 'demo-scanning' ? scanPct : parsePct}%`, transition: 'width .1s' }} />
                 </div>
-                {rows.slice(-4).filter(Boolean).map((r, i) => (
-                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 8px', borderRadius: 5, marginBottom: 2, background: r.s === 'HIGH' ? C.redL : r.s === 'LOW' ? C.ambL : 'rgba(255,255,255,0.03)', borderLeft: `2px solid ${r.s === 'HIGH' ? C.red : r.s === 'LOW' ? C.amb : L.border2}` }}>
-                    <span style={{ fontSize: 10, color: r.s === 'HIGH' ? C.red : r.s === 'LOW' ? C.amb : L.t2 }}>{r.t}</span>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: r.s === 'HIGH' ? C.red : r.s === 'LOW' ? C.amb : C.grn, fontFamily: 'monospace' }}>{r.v}</span>
-                  </div>
-                ))}
+                <AnimatePresence>
+                  {rows.slice(-4).filter(Boolean).map((r, i) => (
+                    <motion.div
+                      key={`${r.t}-${i}`}
+                      initial={{ opacity: 0, x: -14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.22, ease: 'easeOut' }}
+                      style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 8px', borderRadius: 5, marginBottom: 2, background: r.s === 'HIGH' ? C.redL : r.s === 'LOW' ? C.ambL : 'rgba(255,255,255,0.03)', borderLeft: `2px solid ${r.s === 'HIGH' ? C.red : r.s === 'LOW' ? C.amb : L.border2}` }}
+                    >
+                      <span style={{ fontSize: 10, color: r.s === 'HIGH' ? C.red : r.s === 'LOW' ? C.amb : L.t2 }}>{r.t}</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: r.s === 'HIGH' ? C.red : r.s === 'LOW' ? C.amb : C.grn, fontFamily: 'monospace' }}>{r.v}</span>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
               </div>
             )}
 
@@ -279,18 +309,30 @@ export default function LandingPage({ onResult, onSourceUrl }) {
 
             {/* Buttons */}
             <div style={{ display: 'flex', gap: 10 }}>
-              <div onClick={() => fileRef.current?.click()} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 11, borderRadius: 9, background: L.blue, fontSize: 13, fontWeight: 700, color: '#fff', cursor: 'pointer' }}>
+              <motion.div
+                onClick={() => fileRef.current?.click()}
+                whileHover={{ scale: 1.02, filter: 'brightness(1.1)' }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15 }}
+                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 11, borderRadius: 9, background: L.blue, fontSize: 13, fontWeight: 700, color: '#fff', cursor: 'pointer' }}
+              >
                 <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
                   <path d="M7 9V2M4 5l3-3 3 3M2 11.5h10" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" />
                 </svg>
                 Upload Report
-              </div>
-              <div onClick={runDemoScan} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px 18px', borderRadius: 9, border: `1px solid ${L.border2}`, fontSize: 13, color: L.t2, cursor: 'pointer', flexShrink: 0 }}>
+              </motion.div>
+              <motion.div
+                onClick={runDemoScan}
+                whileHover={{ scale: 1.02, borderColor: L.blue, color: L.t1 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15 }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '11px 18px', borderRadius: 9, border: `1px solid ${L.border2}`, fontSize: 13, color: L.t2, cursor: 'pointer', flexShrink: 0 }}
+              >
                 ▶ Demo
-              </div>
+              </motion.div>
             </div>
             {error && <div style={{ marginTop: 10, fontSize: 12, color: C.amb }}>{error}</div>}
-          </div>
+          </motion.div>
 
           {/* Attribution */}
           <div style={{ marginTop: 32, paddingTop: 24, borderTop: `1px solid ${L.border}`, display: 'flex', gap: 24 }}>
@@ -304,10 +346,15 @@ export default function LandingPage({ onResult, onSourceUrl }) {
               <div style={{ fontSize: 11, color: L.t3 }}>Tesseract · XGBoost · SHAP · Gemini · FastAPI · Supabase</div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right — preview or scan view */}
-        <div style={{ padding: '72px 64px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: L.card }}>
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+          style={{ padding: '72px 64px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: L.card }}
+        >
           {filePreviewUrl && status === 'uploading' ? (
             <div style={{ width: '100%', maxWidth: 500, background: '#0A111F', border: `1px solid ${L.border}`, borderRadius: 14, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.5)', height: 460, display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '10px 14px', borderBottom: `1px solid ${L.border}`, background: 'rgba(255,255,255,0.02)', flexShrink: 0 }}>
@@ -331,7 +378,7 @@ export default function LandingPage({ onResult, onSourceUrl }) {
           ) : (
             <HeroPreview />
           )}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

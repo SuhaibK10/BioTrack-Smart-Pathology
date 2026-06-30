@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { C, sc, pc, pcL, pcB } from '../../lib/tokens.js';
 import { getTrend } from '../../lib/trends.js';
 import RefBar from '../ui/RefBar.jsx';
@@ -11,11 +12,21 @@ export default function OverviewTab({ keyBm, gaugeVals, abn, alerts, prevBm }) {
       <div style={{ fontSize: 11, fontWeight: 700, color: C.t3, letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 14 }}>
         Key Biomarkers{prevBm ? ' · vs previous report' : ''}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 28 }}>
+      <motion.div
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 28 }}
+        initial="hidden"
+        animate="show"
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+      >
         {keyBm.map((m, i) => {
           const trend = getTrend(m.name, m.value, prevBm, m.status);
           return (
-            <div key={m.name || i} style={{ background: C.surface, borderRadius: 12, padding: '16px 18px', border: `1px solid ${C.border}`, borderTop: `3px solid ${sc(m.status || 'NORMAL')}`, animation: 'fadeUp .3s ease both' }}>
+            <motion.div
+              key={m.name || i}
+              variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } } }}
+              whileHover={{ y: -3, transition: { duration: 0.18 } }}
+              style={{ background: C.surface, borderRadius: 12, padding: '16px 18px', border: `1px solid ${C.border}`, borderTop: `3px solid ${sc(m.status || 'NORMAL')}`, cursor: 'default' }}
+            >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                 <span style={{ fontSize: 11, fontWeight: 600, color: C.t2 }}>{m.name}</span>
                 <TrendChip trend={trend} />
@@ -30,10 +41,10 @@ export default function OverviewTab({ keyBm, gaugeVals, abn, alerts, prevBm }) {
                 <span style={{ fontSize: 9, color: C.t3 }}>ref {m.ref_low}</span>
                 <span style={{ fontSize: 9, color: C.t3 }}>{m.ref_high}</span>
               </div>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Two-column: abnormal list + clinical findings */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
@@ -66,7 +77,13 @@ export default function OverviewTab({ keyBm, gaugeVals, abn, alerts, prevBm }) {
               if (!f) return null;
               const sev = f.severity || 'moderate';
               return (
-                <div key={i} style={{ background: pcL(sev), border: `1px solid ${pcB(sev)}`, borderLeft: `3px solid ${pc(sev)}`, borderRadius: 10, overflow: 'hidden', animation: `fadeUp .3s ease ${i * 0.055}s both` }}>
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1], delay: i * 0.07 }}
+                  style={{ background: pcL(sev), border: `1px solid ${pcB(sev)}`, borderLeft: `3px solid ${pc(sev)}`, borderRadius: 10, overflow: 'hidden' }}
+                >
                   <div style={{ padding: '12px 14px 8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: C.t1 }}>{f.title || ''}</div>
@@ -75,7 +92,7 @@ export default function OverviewTab({ keyBm, gaugeVals, abn, alerts, prevBm }) {
                     <div style={{ fontSize: 11, fontWeight: 600, color: pc(sev), fontFamily: 'monospace', marginBottom: 6 }}>{f.marker || ''}: {f.value} {f.unit || ''}</div>
                     <p style={{ fontSize: 11, color: C.t2, lineHeight: 1.7, margin: 0 }}>{f.detail || ''}</p>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

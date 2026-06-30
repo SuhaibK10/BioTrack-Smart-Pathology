@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { C } from '../../lib/tokens.js';
 
 const NAV = [
@@ -42,12 +43,12 @@ export default function Sidebar({ data, tab, onTabChange, sysh, stats, sourceUrl
       {/* Navigation */}
       <nav style={{ padding: '8px 10px', flex: 1 }}>
         {navItems.map(([id, lbl, path]) => (
-          <button key={id} onClick={() => onTabChange(id)} style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '9px 12px', borderRadius: 8, background: tab === id ? 'rgba(255,255,255,0.08)' : 'transparent', border: 'none', cursor: 'pointer', color: tab === id ? '#F1F5F9' : C.sidebarT, fontSize: 13, fontWeight: tab === id ? 600 : 400, textAlign: 'left', transition: 'background .15s', marginBottom: 2 }}>
+          <motion.button key={id} onClick={() => onTabChange(id)} whileHover={{ x: 3 }} transition={{ duration: 0.15 }} style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '9px 12px', borderRadius: 8, background: tab === id ? 'rgba(255,255,255,0.08)' : 'transparent', border: 'none', cursor: 'pointer', color: tab === id ? '#F1F5F9' : C.sidebarT, fontSize: 13, fontWeight: tab === id ? 600 : 400, textAlign: 'left', marginBottom: 2 }}>
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" style={{ flexShrink: 0, opacity: tab === id ? 1 : 0.6 }}>
               <path d={path} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {lbl}
-          </button>
+          </motion.button>
         ))}
       </nav>
 

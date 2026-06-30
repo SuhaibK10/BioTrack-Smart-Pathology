@@ -23,9 +23,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+import os
+_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:5199")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],   # restrict to your frontend URL in production
+    allow_origins=[o.strip() for o in _origins.split(",")],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

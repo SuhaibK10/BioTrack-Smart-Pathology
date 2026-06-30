@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { C, sc } from '../../lib/tokens.js';
 import { exportPDF } from '../../lib/pdf.js';
 import { useCount } from '../../hooks/useCount.js';
@@ -70,12 +71,22 @@ export default function Dashboard({ data, prevBm, onBack, sourceUrl, defaultTab 
       <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
         <Sidebar data={data} tab={tab} onTabChange={setTab} sysh={sysh} stats={stats} sourceUrl={sourceUrl} />
 
-        <div style={{ flex: 1, overflow: 'auto', background: C.bg }}>
-          {tab === 'overview'  && <OverviewTab    keyBm={keyBm} gaugeVals={gaugeVals} abn={abn} alerts={alerts} prevBm={prevBm} />}
-          {tab === 'report'    && <FullReportTab  bm={bm} reportDate={data.report_date} prevBm={prevBm} />}
-          {tab === 'trends'    && <TrendsTab      patientName={pat.name} demoTrends={demoTrends} />}
-          {tab === 'advisory'  && <AdvisoryTab    adv={adv} />}
-          {tab === 'source'    && <SourceTab      sourceUrl={sourceUrl} />}
+        <div style={{ flex: 1, overflow: 'auto', background: C.bg, position: 'relative' }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={tab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {tab === 'overview'  && <OverviewTab    keyBm={keyBm} gaugeVals={gaugeVals} abn={abn} alerts={alerts} prevBm={prevBm} />}
+              {tab === 'report'    && <FullReportTab  bm={bm} reportDate={data.report_date} prevBm={prevBm} />}
+              {tab === 'trends'    && <TrendsTab      patientName={pat.name} demoTrends={demoTrends} />}
+              {tab === 'advisory'  && <AdvisoryTab    adv={adv} />}
+              {tab === 'source'    && <SourceTab      sourceUrl={sourceUrl} />}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>
