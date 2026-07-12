@@ -126,7 +126,7 @@ export default function LandingPage({ onResult, onSourceUrl }) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: `radial-gradient(ellipse 90% 55% at 50% -8%, rgba(45,212,191,0.07) 0%, ${L.bg} 58%)`, display: 'flex', flexDirection: 'column', color: L.t1 }}>
+    <div style={{ minHeight: '100vh', background: `radial-gradient(ellipse 90% 55% at 50% -8%, rgba(232,163,90,0.07) 0%, ${L.bg} 58%)`, display: 'flex', flexDirection: 'column', color: L.t1 }}>
       {/* Nav */}
       <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 48px', height: 60, borderBottom: `1px solid ${L.border}`, position: 'sticky', top: 0, background: 'rgba(6,12,24,0.92)', backdropFilter: 'blur(16px)', zIndex: 100 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -167,7 +167,7 @@ export default function LandingPage({ onResult, onSourceUrl }) {
             style={{ fontSize: 44, fontWeight: 900, letterSpacing: -2, lineHeight: 1.1, marginBottom: 20, color: L.t1 }}
           >
             Turn lab reports into<br />
-            <span style={{ background: 'linear-gradient(120deg, #2DD4BF 0%, #67E8F9 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>clinical intelligence.</span>
+            <span style={{ background: 'linear-gradient(120deg, #E8A35A 0%, #F5C87A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>clinical intelligence.</span>
           </motion.h1>
 
           <motion.p

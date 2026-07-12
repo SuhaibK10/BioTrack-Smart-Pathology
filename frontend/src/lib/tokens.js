@@ -4,12 +4,12 @@ export const L = {
   card:   '#0B1828',
   border: 'rgba(255,255,255,0.06)',
   border2:'rgba(255,255,255,0.12)',
-  blue:   '#2DD4BF',         // teal-400 — distinctive, clinical
-  blueD:  'rgba(45,212,191,0.08)',
-  blueB:  'rgba(45,212,191,0.2)',
-  t1:     '#F0FAFA',
-  t2:     '#7CB8C8',
-  t3:     '#3A6272',
+  blue:   '#E8A35A',         // warm amber-gold
+  blueD:  'rgba(232,163,90,0.08)',
+  blueB:  'rgba(232,163,90,0.2)',
+  t1:     '#F5F0EB',
+  t2:     '#A89880',
+  t3:     '#6B5A48',
 };
 
 // ── Clinical dashboard design tokens (light) ─────────────────
