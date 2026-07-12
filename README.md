@@ -58,7 +58,7 @@ npm run dev                # opens http://localhost:3000
 ```
 
 > **Demo mode**: If the backend is not running, the app automatically falls back to
-> demo mode with real Jahangir Khan (TATA 1mg, OKH2536878) data. Click "Run Demo".
+> demo mode with Suhaib Khan (TATA 1mg, OKH2536878) data. Click "Run Demo".
 
 ---
 
