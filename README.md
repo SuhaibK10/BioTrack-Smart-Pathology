@@ -11,7 +11,7 @@ biotrack-complete/
 │   ├── src/
 │   │   ├── App.jsx     Full dashboard UI
 │   │   ├── api.js      Backend API client
-│   │   ├── demoData.js Offline demo data (Jahangir Khan report)
+│   │   ├── demoData.js Offline demo data (anonymized sample)
 │   │   └── main.jsx
 │   ├── index.html
 │   ├── vite.config.js
@@ -58,7 +58,7 @@ npm run dev                # opens http://localhost:3000
 ```
 
 > **Demo mode**: If the backend is not running, the app automatically falls back to
-> demo mode with Suhaib Khan (TATA 1mg, OKH2536878) data. Click "Run Demo".
+> demo mode with an anonymized sample patient. Click "Run Demo".
 
 ---
 
@@ -143,19 +143,9 @@ ReportAnalysis JSON → Frontend Dashboard
 
 ---
 
-## Demo: Jahangir Khan Report
+## Demo Data
 
-The included demo data is from a real TATA 1mg Comprehensive Gold Full Body Checkup (Oct 27 2025):
-
-| Finding | Value | Status |
-|---------|-------|--------|
-| TSH | 7.964 uIU/mL | 🔴 HIGH — Subclinical Hypothyroidism |
-| Hemoglobin | 11.9 g/dL | 🔴 LOW — Iron-Deficiency Anaemia |
-| ESR | 77 mm/hr | 🔴 HIGH — Systemic Inflammation |
-| CRP | 8.10 mg/L | 🔴 HIGH — Active Inflammation |
-| Vitamin D | 12.4 ng/mL | 🟠 LOW — Severe Deficiency |
-| Folate | 3.57 ng/mL | 🟠 LOW — Deficiency |
-| UACR | 69.02 mg/g | 🟠 HIGH — Microalbuminuria A2 |
+The bundled demo is an **anonymized sample patient** with three reports (2022, 2024, 2026) in the layout of a commercial Indian lab report. It exercises every dashboard tab: biomarker table, organ-system scoring, trend arrows across reports, SHAP risk drivers and the advisory. No real names or lab order IDs are included. For your own tests, upload a report you have the right to use.
 
 ---
 

@@ -133,13 +133,13 @@ VALUES (
     'pathology@jnmc.amu.ac.in'
 ) ON CONFLICT (id) DO NOTHING;
 
--- ── Seed: Demo patient (Jahangir Khan) ────────────────────────
+-- ── Seed: Demo patient (synthetic) ────────────────────────
 INSERT INTO patients (id, clinic_id, full_name, dob, sex, phone)
 VALUES (
     'b2c3d4e5-0000-0000-0000-000000000001',
     'a1b2c3d4-0000-0000-0000-000000000001',
-    'Jahangir Khan',
-    '1937-01-01',
+    'Demo Patient',
+    '1990-01-01',
     'Male',
     NULL
 ) ON CONFLICT (id) DO NOTHING;

@@ -1,4 +1,4 @@
-// Demo data — Suhaib Khan's real blood test reports (Jun 2022, Sep 2024, May 2026)
+// Demo data — anonymized sample blood test reports (Jun 2022, Sep 2024, May 2026)
 
 // Sep 2024 (TATA 1mg) — used for trend arrows on the Overview tab
 export const DEMO_PREVIOUS = {
@@ -14,10 +14,10 @@ export const DEMO_PREVIOUS = {
 
 // May 2026 (TATA 1mg) — full comprehensive report used as main DEMO_ANALYSIS
 export const DEMO_ANALYSIS = {
-  patient:        { name: "Suhaib Khan", age: 23, sex: "Male" },
+  patient:        { name: "Demo Patient", age: 23, sex: "Male" },
   lab_name:       "TATA 1mg Labs, Okhla",
   report_date:    "20 May 2026",
-  patient_id_lab: "OKH3056645",
+  patient_id_lab: "DEMO-0001",
   stats:          { total: 52, abnormal: 12, critical_flags: 1, systems_reviewed: 8 },
 
   biomarkers: [
@@ -134,7 +134,7 @@ export const DEMO_ANALYSIS = {
   ],
 
   advisory: {
-    summary: "Suhaib Khan (25M) shows a progressive thyroid concern: TSH has risen from 3.06 (Jun 2022) → 2.77 (Sep 2024) → 7.16 (May 2026), now in subclinical hypothyroid range. Both Vitamin D and B12 deficiencies have relapsed after prior correction — consistent with non-adherence to maintenance supplementation. CBC differential shows relative lymphocytosis (likely viral/stress response). All metabolic, renal, and inflammatory markers are reassuringly normal.",
+    summary: "Demo Patient (23M) shows a progressive thyroid concern: TSH has risen from 3.06 (Jun 2022) → 2.77 (Sep 2024) → 7.16 (May 2026), now in subclinical hypothyroid range. Both Vitamin D and B12 deficiencies have relapsed after prior correction — consistent with non-adherence to maintenance supplementation. CBC differential shows relative lymphocytosis (likely viral/stress response). All metabolic, renal, and inflammatory markers are reassuringly normal.",
     sections: [
       { icon: "🔴", tag: "Priority 1 · Thyroid", key: "Subclinical Hypothyroidism", values: "TSH 7.158 uIU/mL — T3 & T4 normal", color: "#FF4060",
         recs: [
@@ -180,7 +180,7 @@ const _tshTraj = {
 };
 
 export const DEMO_TRENDS = {
-  patient:      { id: "demo-patient-1", full_name: "Suhaib Khan", sex: "Male" },
+  patient:      { id: "demo-patient-1", full_name: "Demo Patient", sex: "Male" },
   report_count: 3,
   reports: [
     { id: "demo-rpt-1", report_date: "2022-06-15", lab_name: "Apollo Diagnostics" },
